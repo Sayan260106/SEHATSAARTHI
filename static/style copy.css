@@ -1,0 +1,1489 @@
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  padding-top: 80px; /* push content below fixed navbar */
+  background: #ffffff;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #70d0ed; /* Blue */
+  padding: 16px 30px;        /* more padding */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+/* Logo */
+.logo img {
+  height: 50px;              /* bigger logo */
+}
+
+/* Nav links */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 22px;                 /* more spacing between items */
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links li {
+  display: flex;
+  align-items: center;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 16px;           /* larger text */
+  display: flex;
+  align-items: center;
+  gap: 8px;                  /* spacing between icon & text */
+  position: relative;
+  padding: 8px 6px;
+  transition: transform 0.2s ease;
+}
+
+/* Hover underline */
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: white;
+  transition: width 0.3s;
+}
+.nav-links a:hover::after {
+  width: 100%;
+}
+.nav-links a:hover {
+  transform: scale(1.05);
+}
+
+/* Emergency Button */
+.emergency-btn {
+  background: red;
+  color: #fff;
+  font-weight: bold;
+  font-size: 18px;           /* larger emergency button */
+  padding: 10px 20px;
+  border-radius: 8px;
+  margin-left: 25px;
+  text-decoration: none;
+  transition: background 0.3s ease, transform 0.2s ease;
+  white-space: nowrap;
+}
+.emergency-btn:hover {
+  background: darkred;
+  transform: scale(1.05);
+}
+
+/* Hamburger Button */
+.hamburger {
+  display: none;
+  font-size: 28px;           /* bigger icon */
+  color: white;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+/* Mobile Styles */
+@media (max-width: 992px) {
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    background-color: #0078d7;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    padding: 15px 0;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links li {
+    text-align: center;
+    padding: 12px 0;
+  }
+
+  .nav-links a {
+    font-size: 20px;         /* bigger text in mobile menu */
+  }
+
+  .hamburger {
+    display: block;
+  }
+}
+
+/* ================= HERO (HOME) ================= */
+.hero {
+  display: flex;
+  align-items: center;   /* vertical center */
+  justify-content: space-between;
+  padding: 0 12%;
+  flex-wrap: wrap;
+  background: #f9f9f9; 
+  min-height: 100vh;     /* FULL screen height */
+  box-sizing: border-box;
+}
+
+.hero-text {
+  max-width: 55%;
+}
+
+.hero-text h1 {
+  font-size: 64px;       /* bigger main heading */
+  font-weight: bold;
+  color: #222;
+  line-height: 1.3;
+  margin-bottom: 20px;
+}
+
+.hero-text .highlight {
+  color: #00c4cc; /* teal highlight */
+}
+
+.underline {
+  width: 100px;          /* wider underline */
+  height: 5px;
+  background: #00c4cc;
+  margin: 20px 0 30px;
+  border-radius: 3px;
+}
+
+.hero-text h2 {
+  font-size: 30px;       /* bigger subheading */
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.hero-text .pink {
+  color: #e91e63;
+}
+
+.hero-text p {
+  font-size: 18px;       /* slightly larger paragraph */
+  line-height: 1.8;
+  color: #555;
+}
+
+.hero-text .blue {
+  color: #00c4cc;
+  font-weight: bold;
+}
+
+/* Hero Image */
+.hero-image {
+  max-width: 45%;
+  text-align: center;
+}
+
+.hero-image img {
+  width: 100%;
+  max-width: 500px;      /* bigger image */
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Responsive Hero */
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 40px 20px;
+  }
+
+  .hero-text {
+    max-width: 100%;
+    margin-bottom: 40px;
+  }
+
+  .hero-text h1 {
+    font-size: 42px;
+  }
+
+  .hero-text h2 {
+    font-size: 22px;
+  }
+
+  .hero-text p {
+    font-size: 16px;
+  }
+
+  .hero-image img {
+    max-width: 350px;
+  }
+}
+
+/* ================= ABOUT ================= */
+.about {
+  padding: 80px 12%;
+  background: #ffffff;
+}
+
+.about-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  flex-wrap: wrap;
+}
+
+.about-text {
+  max-width: 55%;
+}
+
+.about-text h2 {
+  font-size: 44px;       /* bigger heading */
+  margin-bottom: 25px;
+  color: #222;
+}
+
+.about-text p {
+  font-size: 20px;       /* bigger paragraph */
+  color: #555;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.about-text ul {
+  list-style: none;
+  padding: 0;
+}
+
+.about-text ul li {
+  margin-bottom: 14px;
+  font-size: 18px;       /* larger list items */
+  color: #333;
+}
+
+.about-image {
+  max-width: 40%;
+}
+
+.about-image img {
+  width: 100%;
+  max-width: 480px;      /* bigger about image */
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Responsive About */
+@media (max-width: 900px) {
+  .about-container {
+    flex-direction: column;
+    text-align: center;
+  }
+  .about-text, .about-image {
+    max-width: 100%;
+  }
+  .about-text h2 {
+    font-size: 32px;
+  }
+  .about-text p {
+    font-size: 16px;
+  }
+  .about-text ul li {
+    font-size: 16px;
+  }
+  .about-image img {
+    max-width: 350px;
+  }
+}
+/* ================= ABOUT ================= */
+.about {
+  padding: 80px 8%;
+  background: #ffffff;
+  text-align: center;
+}
+
+.about-text {
+  max-width: 900px;
+  margin: 0 auto 50px auto;
+}
+
+.about-text h2 {
+  font-size: 42px;
+  margin-bottom: 20px;
+  color: #222;
+}
+
+.about-text p {
+  font-size: 18px;
+  color: #555;
+  line-height: 1.7;
+}
+
+/* Service Cards Grid (3 per row) */
+.about-services {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* force 3 per row */
+  gap: 30px;
+}
+
+.service-card {
+  background: #f9f9f9;
+  padding: 25px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s, background 0.3s;
+  cursor: pointer;
+}
+
+.service-card i {
+  font-size: 40px;
+  color: #00c4cc;
+  margin-bottom: 15px;
+}
+
+.service-card h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+  color: #222;
+}
+
+.service-card p {
+  font-size: 15px;
+  color: #555;
+}
+
+/* Hover Effects */
+.service-card:hover {
+  transform: translateY(-8px) scale(1.05);
+  background: #e6faff;
+}
+
+/* Responsive Layout */
+@media (max-width: 992px) {
+  .about-services {
+    grid-template-columns: repeat(2, 1fr); /* 2 per row on tablets */
+  }
+}
+@media (max-width: 600px) {
+  .about-services {
+    grid-template-columns: 1fr; /* 1 per row on small screens */
+  }
+}
+#map {
+  height: 320px;        /* slightly smaller height */
+  width: 70%;           /* narrower on desktop */
+  margin: 20px auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* 📱 Responsive for mobile screens */
+@media (max-width: 768px) {
+  #map {
+    height: 250px;      /* smaller on mobile */
+    width: 85%;         /* less wide on mobile */
+    margin: 10px auto;
+    border-radius: 8px;
+  }
+}
+/* Section styling */
+#book-doctor {
+  padding: 60px 20px;
+  text-align: center;
+  background: #f9f9f9;
+}
+
+.section-heading {
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+  color: #2c3e50;
+}
+
+.section-subheading {
+  font-size: 1.1rem;
+  color: #555;
+  margin-bottom: 40px;
+}
+
+/* Grid for specialties */
+.doctor-specialties {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); /* 5 per row desktop */
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Specialty card */
+.specialty-card {
+  background: white;
+  border-radius: 12px;
+  padding: 25px 15px;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.specialty-card i {
+  font-size: 40px;
+  margin-bottom: 15px;
+  color: #007bff;
+}
+
+.specialty-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.specialty-card p {
+  font-size: 0.95rem;
+  color: #666;
+}
+
+/* Hover effect */
+.specialty-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+}
+
+/* ✅ Responsive */
+@media (max-width: 1200px) {
+  .doctor-specialties {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 992px) {
+  .doctor-specialties {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .doctor-specialties {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .doctor-specialties {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.btn-book {
+  width: 100%;
+  padding: 12px;
+  background: #007bff;
+  color: #fff;
+  font-size: 1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.btn-book:hover {
+  background: #0056b3;
+}
+
+.confirmation-message {
+  margin-top: 20px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: green;
+  display: none;
+}
+.book-doctor-section {
+  text-align: center;
+  padding: 50px 20px;
+  background: #f9f9f9;
+}
+
+.book-doctor-section h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.doctor-specialties {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin: 30px auto;
+  max-width: 900px;
+}
+
+.specialty-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.specialty-card:hover {
+  transform: translateY(-5px);
+  background: #e6f7ff;
+}
+
+.specialty-card i {
+  font-size: 2.5rem;
+  color: #007bff;
+  margin-bottom: 10px;
+}
+
+.appointment-form {
+  margin-top: 30px;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.appointment-form.hidden {
+  display: none;
+}
+
+.appointment-form input,
+.appointment-form button {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.appointment-form button {
+  background: #007bff;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+}
+
+.appointment-form button:hover {
+  background: #0056b3;
+}
+html {
+  scroll-behavior: smooth;
+}
+/* Medicine Cards */
+/* Pharmacy Section */
+.pharmacy-section {
+  padding: 60px 20px;
+  background: #f9fcff;
+  text-align: center;
+}
+
+.pharmacy-section h2 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  color: #007bff;
+}
+
+.pharmacy-section p {
+  font-size: 1.1rem;
+  margin-bottom: 40px;
+  color: #555;
+}
+
+/* Grid layout */
+.pharmacy-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  justify-content: center;
+  align-items: stretch;
+}
+
+/* Card styling */
+.pharmacy-card {
+  background: #fff;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pharmacy-card i {
+  font-size: 2.5rem;
+  color: #007bff;
+  margin-bottom: 15px;
+}
+
+.pharmacy-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.pharmacy-card p {
+  font-size: 0.95rem;
+  color: #666;
+  margin-bottom: 15px;
+}
+
+.price {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #28a745;
+  margin-bottom: 15px;
+}
+
+/* Hover Effect */
+.pharmacy-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 25px rgba(0, 123, 255, 0.2);
+}
+
+/* Buy Button */
+.buy-btn {
+  padding: 10px 20px;
+  border: none;
+  background: #007bff;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.buy-btn:hover {
+  background: #0056b3;
+}
+/* Sticky Cart Box */
+#cartBox {
+  position: sticky;
+  top: 100px;
+  right: 0;
+  background: #ffffff;
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  padding: 20px;
+  width: 300px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  margin-left: auto; /* pushes it to the right */
+}
+
+#cartBox h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+  color: #2a7de1;
+}
+
+#cartItems {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 10px;
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+#cartItems li {
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+  display: flex;
+  justify-content: space-between;
+}
+
+#cartTotal {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+}
+
+.btn-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.btn-primary {
+  background: #2a7de1;
+  color: white;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-secondary {
+  background: #f44336;
+  color: white;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: #1e5cad;
+}
+
+.btn-secondary:hover {
+  background: #c62828;
+}
+ /* INSURANCE */
+ .insurance-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.insurance-card {
+  background: #f7f5f5;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.insurance-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+.insurance-card i {
+  font-size: 40px;
+  color: #2a7de1;
+  margin-bottom: 10px;
+}
+
+.insurance-card h3 {
+  margin: 10px 0;
+  font-size: 20px;
+  color: #333;
+}
+
+.insurance-card p {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 15px;
+}
+
+.btn-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn-primary, .btn-secondary {
+  padding: 8px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.btn-primary {
+  background: #2a7de1;
+  color: #e7a3a3;
+}
+
+.btn-primary:hover {
+  background: #1d5bbf;
+}
+
+.btn-secondary {
+  background: #f5f5f5;
+  color: #333;
+  border: 1px solid #ddd;
+}
+
+.btn-secondary:hover {
+  background: #e0e0e0;
+}
+/* Ambulance Section */
+.ambulance-section {
+  padding: 50px 20px;
+  text-align: center;
+  background: #f9f9f9;
+}
+
+.ambulance-section h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.section-desc {
+  margin-bottom: 30px;
+  font-size: 1rem;
+  color: #666;
+}
+
+.emergency-call {
+  margin: 20px 0;
+}
+
+.btn-emergency {
+  background: red;
+  color: #fff;
+  padding: 12px 25px;
+  border-radius: 6px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.btn-emergency:hover {
+  background: darkred;
+}
+
+/* Ambulance Cards Grid */
+.ambulance-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin: 30px 0;
+}
+
+.ambulance-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+}
+
+.ambulance-card:hover {
+  transform: translateY(-5px);
+}
+
+.ambulance-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+  color: #0077b6;
+}
+
+.ambulance-card p {
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.ambulance-card .price {
+  font-weight: bold;
+  margin: 10px 0;
+  color: green;
+}
+
+.ambulance-card button {
+  padding: 10px 18px;
+  background: #0077b6;
+  border: none;
+  color: #fff;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.ambulance-card button:hover {
+  background: #005f8a;
+}
+
+/* Booking Form */
+.ambulance-form {
+  margin-top: 40px;
+  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ambulance-form h3 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.ambulance-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.ambulance-form input,
+.ambulance-form select {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.ambulance-form button {
+  background: #0077b6;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.ambulance-form button:hover {
+  background: #005f8a;
+}
+/* ================== Tests & Reports Section ================== */
+.tests-section {
+  padding: 60px 20px;
+  background: #f8f9fa;
+  text-align: center;
+}
+
+.tests-section h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: #222;
+}
+
+.tests-section p {
+  margin-bottom: 30px;
+  color: #555;
+}
+
+.tests-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.test-card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease;
+}
+
+.test-card:hover {
+  transform: translateY(-5px);
+}
+
+.test-card h3 {
+  margin: 10px 0;
+  color: #0077b6;
+}
+
+.test-card p {
+  color: #444;
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+}
+
+.test-card .price {
+  font-weight: bold;
+  color: #28a745;
+  margin-bottom: 15px;
+}
+
+.btn-test {
+  display: inline-block;
+  padding: 10px 18px;
+  background: #0077b6;
+  color: #f9f9f9;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: background 0.3s ease;
+}
+
+.btn-test:hover {
+  background: #005f86;
+}
+
+/* ================== Well-being Section ================== */
+.wellbeing-section {
+  padding: 60px 20px;
+  background: #e8f5e9;
+  text-align: center;
+}
+
+.wellbeing-section h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: #2e7d32;
+}
+
+/* Quiz container */
+.quiz-container {
+  max-width: 700px;
+  margin: auto;
+  background: linear-gradient(135deg, #e0f7fa, #f1f8e9);
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+  text-align: center;
+}
+
+/* Slides */
+.quiz-slide {
+  display: none;
+  animation: fade 0.5s ease-in-out;
+  text-align: left;
+}
+.quiz-slide.active {
+  display: block;
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Questions */
+.quiz-slide h3 {
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+  color: #2e7d32;
+}
+.quiz-slide label {
+  display: block;
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #f9f9f9;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.quiz-slide label:hover {
+  background: #e0f2f1;
+}
+
+/* Progress bar */
+.progress-bar {
+  width: 100%;
+  background: #ccc;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  height: 10px;
+}
+#progress {
+  height: 10px;
+  width: 0%;
+  background: linear-gradient(90deg, #42a5f5, #66bb6a);
+  border-radius: 10px;
+  transition: width 0.3s;
+}
+
+/* Navigation buttons */
+.quiz-nav {
+  margin-top: 15px;
+}
+.quiz-nav button {
+  padding: 10px 20px;
+  margin: 5px;
+  border: none;
+  border-radius: 10px;
+  background: #42a5f5;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.quiz-nav button:hover {
+  background: #1e88e5;
+}
+#submitBtn {
+  background: #2e7d32;
+}
+#submitBtn:hover {
+  background: #1b5e20;
+}
+
+/* Result box */
+.quiz-result {
+  margin-top: 20px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  padding: 15px;
+  border-radius: 12px;
+  display: inline-block;
+  text-align: center;
+}
+
+/* Result color states */
+.cool {
+  background: #c8e6c9;
+  color: #1b5e20;
+}
+.mild {
+  background: #fff9c4;
+  color: #f57f17;
+}
+.moderate {
+  background: #ffe0b2;
+  color: #e65100;
+}
+.extreme {
+  background: #ffcdd2;
+  color: #b71c1c;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .quiz-container {
+    padding: 15px;
+  }
+  .quiz-nav button {
+    width: 100%;
+  }
+}
+/* ---------------- Yoga & Meditation Section ---------------- */
+.yoga-meditation-section {
+  padding: 40px 20px;
+  background: #f4f9f9;
+  text-align: center;
+}
+
+.practice-container {
+  margin: 40px auto;
+  max-width: 900px; /* keeps content centered on big screens */
+}
+
+.practice-slides {
+  position: relative;
+  min-height: 320px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.practice-slide {
+  display: none;
+  text-align: center;
+}
+
+.practice-slide.active {
+  display: block;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.practice-slide img {
+  width: 100%;
+  max-width: 500px; /* bigger for desktop */
+  height: auto;
+  margin: 20px auto;
+  display: block;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.practice-nav {
+  margin-top: 15px;
+  text-align: center;
+}
+
+.practice-nav button {
+  margin: 0 10px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #008cba;
+  color: #fff;
+  font-size: 16px;
+  transition: background 0.3s ease;
+}
+
+.practice-nav button:hover {
+  background: #005f73;
+}
+
+/* Center blocks */
+.find-center {
+  margin-top: 60px;
+}
+
+.center-blocks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: 40px;
+  justify-content: center;
+}
+
+.center-card {
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  flex: 1 1 300px; /* responsive width */
+  max-width: 350px;
+  text-align: center;
+}
+
+.center-card h3 {
+  margin-bottom: 12px;
+  font-size: 18px;
+}
+
+.center-card p {
+  font-size: 14px;
+  color: #555;
+}
+
+.center-card button,
+.btn-center {
+  margin-top: 12px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 6px;
+  background: #ff9800;
+  color: white;
+  cursor: pointer;
+  font-size: 15px;
+  transition: background 0.3s ease;
+}
+
+.center-card button:hover,
+.btn-center:hover {
+  background: #e68900;
+}
+
+/* ✅ Responsiveness */
+@media (max-width: 768px) {
+  .practice-container {
+    max-width: 100%;
+  }
+
+  .practice-slide img {
+    max-width: 90%;
+  }
+
+  .practice-nav button {
+    width: 45%;
+    margin: 5px 0;
+  }
+
+  .center-card {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+}
+
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+/* ================== NGOs & Volunteers Section ================== */
+.ngos-section {
+  padding: 80px 20px;
+  background: #f0f9f8;
+  text-align: center;
+}
+
+.ngos-section h2 {
+  font-size: 2.2rem;
+  font-weight: bold;
+  color: #00695c;
+  margin-bottom: 10px;
+}
+
+.ngos-section .section-intro {
+  font-size: 1rem;
+  color: #444;
+  margin-bottom: 40px;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
+}
+
+/* NGO Cards Grid */
+.ngo-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  margin-bottom: 60px;
+}
+
+.ngo-card {
+  background: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0px 6px 14px rgba(0,0,0,0.08);
+  padding: 20px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ngo-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: contain;   /* keeps logos neat */
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.ngo-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0px 8px 20px rgba(0,0,0,0.12);
+}
+
+.ngo-card h3 {
+  font-size: 1.3rem;
+  color: #222;
+  margin-bottom: 10px;
+}
+
+.ngo-card p {
+  font-size: 0.95rem;
+  color: #555;
+  margin-bottom: 15px;
+  line-height: 1.5;
+}
+
+.ngo-card .btn {
+  display: inline-block;
+  padding: 10px 18px;
+  background: #00796b;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: background 0.3s ease;
+}
+
+.ngo-card .btn:hover {
+  background: #004d40;
+}
+
+/* Volunteer Form */
+.volunteer-form {
+  max-width: 550px;
+  margin: auto;
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0px 6px 14px rgba(0,0,0,0.08);
+  text-align: left;
+}
+
+.volunteer-form h3 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #00695c;
+  font-size: 1.5rem;
+}
+
+.volunteer-form input,
+.volunteer-form select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.volunteer-form .btn {
+  width: 100%;
+  background: #00695c;
+  color: white;
+  font-size: 1rem;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.volunteer-form .btn:hover {
+  background: #004d40;
+}
+
+.form-msg {
+  margin-top: 15px;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+/* ================== Responsive Design ================== */
+
+/* Tablet */
+@media (max-width: 992px) {
+  .ngos-section h2 {
+    font-size: 2rem;
+  }
+
+  .ngo-card img {
+    height: 140px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .ngos-section {
+    padding: 50px 15px;
+  }
+
+  .ngos-section h2 {
+    font-size: 1.8rem;
+  }
+
+  .ngo-card {
+    padding: 15px;
+  }
+
+  .ngo-card img {
+    height: 120px;
+  }
+
+  .volunteer-form {
+    padding: 20px;
+  }
+}

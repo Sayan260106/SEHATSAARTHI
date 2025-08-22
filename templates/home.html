@@ -1,0 +1,523 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SehatSaarthi</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Link CSS -->
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <!-- AOS Animation Library -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <!-- Using a placeholder for logo -->
+            <image src="{% static 'logo.png'%}">
+            <span class="logo-text">SehatSaarthi</span>
+        </div>
+
+        <div class="nav-container" id="navContainer">
+            <!-- Navigation Links -->
+            <ul class="nav-links">
+                <li><a href="#"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#about"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a href="#hospitals"><i class="fas fa-hospital"></i> Find Hospitals</a></li>
+                <li><a href="#book-doctor"><i class="fas fa-user-md"></i> Book Doctors</a></li>
+                
+                <!-- Services Dropdown -->
+                <li class="services-dropdown">
+                    <a href="#" class="services-btn"><i class="fas fa-concierge-bell"></i> Services <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content" id="servicesDropdown">
+                        <a href="{% url 'mindbloom' %}"><i class="fas fa-brain"></i> Mental Health & Well Being</a>
+                        <a href="{% url 'other_services' %}"><i class="fas fa-cogs"></i> Other Services</a>
+                    </div>
+                </li>
+                
+                <li><a href="tel:108" class="emergency-btn"><i class="fas fa-ambulance"></i> Emergency: 108</a></li>
+            </ul>
+            
+            <!-- Right side buttons -->
+            <div class="nav-buttons">
+                {% if user.is_authenticated %}
+                    <!-- User dropdown when logged in -->
+                    <div class="user-dropdown">
+                        <a href="#" class="user-btn">
+                            <i class="fas fa-user"></i> 
+                            Hi, {{ user.first_name }}
+                            <i class="fas fa-chevron-down"></i>
+                        </a>
+                        <div class="user-dropdown-content">
+                            <a href="#"><i class="fas fa-user-circle"></i> Profile</a>
+                            <a href="{% url 'logout' %}"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                        {% if user.is_superuser%}
+                            <div class="user-dropdown-content">
+                            <a href="#"><i class="fas fa-user-circle"></i> Profile</a>
+                            <a href="{% url 'admin_dashboard'%}"><i class="fas fa-cog"></i> Admin Dashboard</a>
+                            <a href="{% url 'logout' %}"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                            </div>
+                        {% endif %}
+                    </div>
+                {% else %}
+                    <!-- Login/Signup buttons when not logged in -->
+                    <a href="{% url 'login' %}" class="login-btn"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    <a href="{% url 'signup' %}" class="signup-btn">Sign Up</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Hamburger Button -->
+        <button class="hamburger" id="hamburgerBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+    <script src="{% static 'navbar.js' %}"></script>
+    <!-- Hero Section (Full Screen) -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Welcome To <br><span class="highlight">SEHATSAARTHI</span></h1>
+            <div class="underline"></div>
+            <h2>Your compass for a <span class="pink">Healthy Life</span></h2>
+            <p>
+                <span class="blue">SEHATSAARTHI</span> is a collaborative digital ecosystem designed to make
+                healthcare more accessible, equitable, and holistic. It goes beyond treating illness
+                by focusing on long-term wellness and fostering a connected healthcare network for all.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="{% url 'mindbloom' %}" class="btn btn-primary">Connect with MindBloom</a>
+                <a href="#" class="btn btn-secondary">Other Services</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="{%static 'docimage.png'%}" alt="Doctors Illustration">
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-container">
+            <!-- Top Heading & Paragraph -->
+            <div class="about-text" data-aos="fade-down">
+                <h2>About <span class="highlight">SEHATSAARTHI</span></h2>
+                <p>
+                    SEHATSAARTHI is more than just a healthcare platform.
+                    Our mission is to bridge the gap between patients, doctors, and healthcare providers by creating a
+                    <b>connected and inclusive ecosystem</b>.
+                    We aim to make healthcare accessible, affordable, and personalized for everyone, especially
+                    underserved communities.
+                </p>
+            </div>
+
+            <!-- Service Cards in 3 per row -->
+            <div class="about-services">
+                <div class="service-card" data-aos="fade-up" data-aos-delay="0">
+                    <i class="fas fa-robot"></i>
+                    <h3>AI Diagnosis</h3>
+                    <p>24/7 AI-powered assistant to guide your health queries.</p>
+                </div>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-hospital"></i>
+                    <h3>Find Hospitals</h3>
+                    <p>Locate trusted hospitals & doctors near you.</p>
+                </div>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-pills"></i>
+                    <h3>Pharmacy</h3>
+                    <p>Order medicines easily with affordable packages.</p>
+                </div>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="0">
+                    <i class="fas fa-ambulance"></i>
+                    <h3>Ambulance</h3>
+                    <p>Quick ambulance booking at your fingertips.</p>
+                </div>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Insurance</h3>
+                    <p>Buy or claim health insurance seamlessly.</p>
+                </div>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-heartbeat"></i>
+                    <h3>Mental Health</h3>
+                    <p>Support for stress, anxiety, and emotional well-being.</p>
+                </div>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fas fa-spa"></i>
+                    <h3>Yoga & Meditation</h3>
+                    <p>Improve lifestyle with guided sessions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hospitals Section (Leaflet Map) -->
+    <section class="hospitals" id="hospitals">
+    <div class="container">
+        <div class="header">
+            <h1>Hospital & Clinic Finder</h1>
+            <p>Find hospitals and clinics near you with emergency contact information</p>
+        </div>
+
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search for a hospital or clinic..." />
+                <button class="btn" onclick="searchHospital()">🔍 Search</button>
+                <button class="btn btn-small" onclick="findNearbyFacilities()">📍 Find Nearby</button>
+            </div>
+        </div>
+
+        <div id="facilityCount" class="facility-count" style="display: none;"></div>
+
+        <div class="content">
+            <div class="map-container">
+                <div id="map"></div>
+            </div>
+            
+            <div class="sidebar">
+                <h2>Nearby Hospitals & Clinics</h2>
+                <p id="list-instruction">Click "Find Nearby" to locate medical facilities near you</p>
+                <div class="hospitals-list" id="hospital-list">
+                    <!-- Hospital items will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+
+        <div id="loading" class="loading" style="display: none;">
+            Loading medical facilities...
+        </div>
+    </div>
+    <!-- JS File -->
+        <script>
+            AOS.init({
+                duration: 1000, // animation speed in ms
+                once: true      // only animate the first time you scroll
+            });
+        </script>
+        <!-- Leaflet JS -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+        <script src="{%static "map.js" %}"></script>
+    </section>
+
+    <script src="{%static "chatbot.js" %}"></script>
+
+
+    <!-- Book a Doctor Section -->
+  <section id="book-doctor">
+    <h2 class="section-heading">Find a Doctor</h2>
+    <p class="section-subheading">Choose from our wide range of specialists for your healthcare needs.</p>
+
+    <div class="doctor-specialties">
+      <!-- Example card -->
+      <div class="specialty-card" onclick="selectSpecialty('General Physician')">
+        <i class="fas fa-user-md"></i>
+        <h3>General Physician</h3>
+        <p>Primary care for common illnesses and check-ups.</p>
+      </div>
+
+      <!-- Pediatrician -->
+      <div class="specialty-card" onclick="selectSpecialty('Pediatrician')">
+        <i class="fas fa-baby"></i>
+        <h3>Pediatrician</h3>
+        <p>Specialist for infants, children, and teenagers.</p>
+      </div>
+
+      <!-- Cardiologist -->
+      <div class="specialty-card" onclick="selectSpecialty('Cardiologist')">
+        <i class="fas fa-heartbeat"></i>
+        <h3>Cardiologist</h3>
+        <p>Expert in heart health, BP, and circulatory system.</p>
+      </div>
+
+      <!-- Dermatologist -->
+      <div class="specialty-card" onclick="selectSpecialty('Dermatologist')">
+        <i class="fas fa-allergies"></i>
+        <h3>Dermatologist</h3>
+        <p>Skin, hair, and nail conditions and treatments.</p>
+      </div>
+
+      <!-- Neurologist -->
+      <div class="specialty-card" onclick="selectSpecialty('Neurologist')">
+        <i class="fas fa-brain"></i>
+        <h3>Neurologist</h3>
+        <p>Brain, spine, and nervous system disorders.</p>
+      </div>
+
+      <!-- Gastroenterologist -->
+      <div class="specialty-card" onclick="selectSpecialty('Gastroenterologist')">
+        <i class="fas fa-utensils"></i>
+        <h3>Gastroenterologist</h3>
+        <p>Digestive system, stomach, liver, and intestines.</p>
+      </div>
+
+      <!-- Oncologist -->
+      <div class="specialty-card" onclick="selectSpecialty('Oncologist')">
+        <i class="fas fa-ribbon"></i>
+        <h3>Oncologist</h3>
+        <p>Specialist in cancer treatment and care.</p>
+      </div>
+
+      <!-- Endocrinologist -->
+      <div class="specialty-card" onclick="selectSpecialty('Endocrinologist')">
+        <i class="fas fa-flask"></i>
+        <h3>Endocrinologist</h3>
+        <p>Hormones, diabetes, thyroid, and metabolism.</p>
+      </div>
+
+      <!-- Immunologist -->
+      <div class="specialty-card" onclick="selectSpecialty('Immunologist')">
+        <i class="fas fa-shield-alt"></i>
+        <h3>Immunologist</h3>
+        <p>Allergies and immune system-related diseases.</p>
+      </div>
+
+      <!-- Obstetrics & Gynaecology -->
+      <div class="specialty-card" onclick="selectSpecialty('Obstetrics and Gynaecology')">
+        <i class="fas fa-female"></i>
+        <h3>Obstetrics & Gynaecology</h3>
+        <p>Women’s health, pregnancy, and reproductive care.</p>
+      </div>
+
+      <!-- Ophthalmologist -->
+      <div class="specialty-card" onclick="selectSpecialty('Ophthalmologist')">
+        <i class="fas fa-eye"></i>
+        <h3>Ophthalmologist</h3>
+        <p>Specialist for eye and vision care.</p>
+      </div>
+
+      <!-- Hematologist -->
+      <div class="specialty-card" onclick="selectSpecialty('Hematologist')">
+        <i class="fas fa-tint"></i>
+        <h3>Hematologist</h3>
+        <p>Blood disorders and related treatments.</p>
+      </div>
+
+      <!-- Internal Medicine -->
+      <div class="specialty-card" onclick="selectSpecialty('Internal Medicine')">
+        <i class="fas fa-stethoscope"></i>
+        <h3>Internal Medicine</h3>
+        <p>Comprehensive adult healthcare and chronic illnesses.</p>
+      </div>
+
+      <!-- Orthopedic Surgeon -->
+      <div class="specialty-card" onclick="selectSpecialty('Orthopedic Surgeon')">
+        <i class="fas fa-bone"></i>
+        <h3>Orthopedic Surgeon</h3>
+        <p>Bones, joints, fractures, and musculoskeletal system.</p>
+      </div>
+
+      <!-- Pulmonologist -->
+      <div class="specialty-card" onclick="selectSpecialty('Pulmonologist')">
+        <i class="fas fa-lungs"></i>
+        <h3>Pulmonologist</h3>
+        <p>Specialist in lungs and respiratory diseases.</p>
+      </div>
+
+      <!-- Rheumatologist -->
+      <div class="specialty-card" onclick="selectSpecialty('Rheumatologist')">
+        <i class="fas fa-hand-paper"></i>
+        <h3>Rheumatologist</h3>
+        <p>Arthritis, joint, and autoimmune conditions.</p>
+      </div>
+
+      <!-- Psychiatrist -->
+      <div class="specialty-card" onclick="selectSpecialty('Psychiatrist')">
+        <i class="fas fa-brain"></i>
+        <h3>Psychiatrist</h3>
+        <p>Mental health, depression, anxiety, and therapy.</p>
+      </div>
+
+      <!-- Urologist -->
+      <div class="specialty-card" onclick="selectSpecialty('Urologist')">
+        <i class="fas fa-toilet"></i>
+        <h3>Urologist</h3>
+        <p>Kidneys, bladder, urinary tract, and male health.</p>
+      </div>
+
+      <!-- Nephrologist -->
+      <div class="specialty-card" onclick="selectSpecialty('Nephrologist')">
+        <i class="fas fa-water"></i>
+        <h3>Nephrologist</h3>
+        <p>Specialist in kidney diseases and dialysis care.</p>
+      </div>
+
+      <!-- Dentist -->
+      <div class="specialty-card" onclick="selectSpecialty('Dentist')">
+        <i class="fas fa-tooth"></i>
+        <h3>Dentist</h3>
+        <p>Teeth, gums, and overall oral health care.</p>
+      </div>
+
+      <!-- Plastic Surgeon -->
+      <div class="specialty-card" onclick="selectSpecialty('Plastic Surgeon')">
+        <i class="fas fa-user-ninja"></i>
+        <h3>Plastic Surgeon</h3>
+        <p>Reconstructive and cosmetic surgery.</p>
+      </div>
+
+      <!-- Radiologist -->
+      <div class="specialty-card" onclick="selectSpecialty('Radiologist')">
+        <i class="fas fa-x-ray"></i>
+        <h3>Radiologist</h3>
+        <p>X-rays, MRI, CT scans, and diagnostic imaging.</p>
+      </div>
+
+      <!-- Pathologist -->
+      <div class="specialty-card" onclick="selectSpecialty('Pathologist')">
+        <i class="fas fa-vial"></i>
+        <h3>Pathologist</h3>
+        <p>Examines lab samples to diagnose disease.</p>
+      </div>
+
+      <!-- Anesthesiologist -->
+      <div class="specialty-card" onclick="selectSpecialty('Anesthesiologist')">
+        <i class="fas fa-syringe"></i>
+        <h3>Anesthesiologist</h3>
+        <p>Provides anesthesia during surgery.</p>
+      </div>
+
+      <!-- Dietitian -->
+      <div class="specialty-card" onclick="selectSpecialty('Dietitian')">
+        <i class="fas fa-apple-alt"></i>
+        <h3>Dietitian</h3>
+        <p>Nutrition, diet, and lifestyle management.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Form -->
+  <div id="appointmentForm" class="appointment-form hidden">
+    <h3 id="formTitle">Book Appointment</h3>
+    <form id="doctorForm">
+      <input type="text" placeholder="Your Name" id="patientName" required>
+      <input type="hidden" id="selectedSpecialty" name="specialty">
+      <input type="date" id="date" required>
+      <input type="time" id="time" required>
+      <button type="submit">Book Appointment</button>
+    </form>
+    <div id="confirmationMessage" style="display:none; margin-top:10px; color:green; font-weight:bold;"></div>
+  </div>
+  <footer class="footer">
+    <div class="footer-container">
+        <!-- Main Footer Content -->
+        <div class="footer-content">
+            <!-- Company Info -->
+            <div class="footer-section">
+                <div class="logo">
+                    <image src="{% static 'logo.png'%}">
+                    <span class="logo-text">SehatSaarthi</span>
+                </div>
+                <p class="footer-description">
+                    SehatSaarthi is a collaborative digital ecosystem designed to make healthcare more accessible, 
+                    equitable, and holistic for everyone.
+                </p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="#about"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="#hospitals"><i class="fas fa-chevron-right"></i> Find Hospitals</a></li>
+                    <li><a href="#book-doctor"><i class="fas fa-chevron-right"></i> Book Doctors</a></li>
+                    <li><a href="#about"><i class="fas fa-chevron-right"></i> Services</a></li>
+                    <li><a href=""><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+                    <li><a href=""><i class="fas fa-chevron-right"></i> Terms & Conditions</a></li>
+                </ul>
+            </div>
+
+            <!-- Services Links -->
+            <div class="footer-section">
+                <h3>Our Services</h3>
+                <ul class="footer-links">
+                    <li><a href="{% url 'mindbloom' %}"><i class="fas fa-chevron-right"></i> Mental Health & Well Being</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> AI Diagnosis</a></li>
+                    <li><a href=""><i class="fas fa-chevron-right"></i> Pharmacy</a></li>
+                    <li><a href="hospitals"><i class="fas fa-chevron-right"></i> Ambulance Service</a></li>
+                    <li><a href=""><i class="fas fa-chevron-right"></i> Health Insurance</a></li>
+                    <li><a href=""><i class="fas fa-chevron-right"></i> Yoga & Meditation</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <div class="contact-info">
+                    <p><i class="fas fa-map-marker-alt"></i> Heritage Institute of Technology</p>
+                    <p><i class="fas fa-phone"></i> <a href="tel:+911234567890">+91 12345 67890</a></p>
+                    <p><i class="fas fa-envelope"></i> <a href="mailto:info@sehatsaarthi.com">info@sehatsaarthi.com</a></p>
+                    <p><i class="fas fa-ambulance"></i> Emergency: <a href="tel:108">108</a></p>
+                </div>
+                
+                <!-- Newsletter Subscription -->
+                <div class="newsletter">
+                    <h4>Subscribe to Our Newsletter</h4>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Enter your email" required>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <div class="footer-bottom-content">
+                <p>&copy; 2025 SehatSaarthi. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+</footer>
+<script>
+    // Back to Top Button Functionality
+    const backToTopButton = document.getElementById('backToTop');
+    
+    window.addEventListener('scroll', () => {
+        if (window.pageYOffset > 300) {
+            backToTopButton.classList.add('show');
+        } else {
+            backToTopButton.classList.remove('show');
+        }
+    });
+    
+    backToTopButton.addEventListener('click', () => {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+    
+    // Newsletter Form Submission
+    const newsletterForm = document.querySelector('.newsletter-form');
+    if (newsletterForm) {
+        newsletterForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input[type="email"]').value;
+            alert(`Thank you for subscribing with ${email}! You'll receive our health updates soon.`);
+            this.reset();
+        });
+    }
+</script>
+</body>
+
+</html>

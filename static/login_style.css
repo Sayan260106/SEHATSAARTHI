@@ -1,0 +1,199 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: rgb(251, 238, 222);
+}
+
+.container {
+  display: flex;
+  gap: 120px;
+  align-items: center;
+}
+
+/* Left branding like Facebook/Instagram */
+.brand {
+  max-width: 400px;
+}
+
+.brand h1 {
+  font-size: 56px;
+  font-weight: 90;
+  font-family: Arial, Helvetica, sans-serif;
+  color: rgb(161, 3, 3);
+}
+
+.brand p {
+  font-size: 24px;
+  margin-top: 10px;
+  color: #1c1e21;
+}
+
+/* Right login card */
+.login-box {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+  width: 360px;
+  text-align: center;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  border: 1px solid #dddfe2;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+.login-box button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 6px;
+  font-size: 18px;
+  color: #fff;
+  cursor: pointer;
+  font-weight: bold;
+  background-color: rgb(228, 134, 134);
+}
+
+.login-box button:hover {
+  background-color: rgb(222, 91, 91);
+}
+
+.login-box a {
+  display: block;
+  /* margin-top: 15px; */
+  font-size: 14px;
+  color: #1877f2;
+  text-decoration: none;
+}
+
+.login-box a:hover {
+  text-decoration: underline;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 20px 0;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  border-bottom: 1px solid #dadde1;
+}
+
+.divider:not(:empty)::before {
+  margin-right: .75em;
+}
+
+.divider:not(:empty)::after {
+  margin-left: .75em;
+}
+
+.divider span {
+  font-size: 14px;
+  color: #606770;
+  font-weight: bold;
+}
+
+.create-btn {
+  background-color: #42b72a;
+  margin-top: 20px;
+}
+
+.create-btn:hover {
+  background-color: #36a420;
+}
+
+#SignUp {
+  background-color: white;
+  color: #1c1e21;
+  font-size: medium;
+  /* border-color: black; */
+}
+
+#link {
+  color: rgb(249, 26, 108);
+  font-size: large;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+}
+
+#login-link {
+  color: rgb(198, 10, 10);
+  font-size: large;
+}
+
+.messages {
+  margin-bottom: 20px;
+}
+
+.alert {
+  padding: 12px 15px;
+  margin: 10px 0;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.alert-error {
+  background-color: #fee;
+  color: #c53030;
+  border: 1px solid #feb2b2;
+  border-left: 4px solid #e53e3e;
+}
+
+.alert-success {
+  background-color: #f0fff4;
+  color: #2d7d32;
+  border: 1px solid #c6f6d5;
+  border-left: 4px solid #38a169;
+}
+
+.alert-info {
+  background-color: #ebf8ff;
+  color: #2c5282;
+  border: 1px solid #bee3f8;
+  border-left: 4px solid #3182ce;
+}
+
+/* Animation for messages */
+.alert {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

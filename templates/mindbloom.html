@@ -1,0 +1,545 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindBloom - Your Mental Health Matters</title>
+    <link rel="stylesheet" href="{% static 'quiz.css'%}">
+    <link rel="stylesheet" href="{% static 'mental_health.css'%}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="container">
+            <a href="#home" class="logo">MindBloom</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#yoga-meditation">Yoga & Meditation</a></li>
+                <li><a href="#resources">Resources</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="{% url 'home'%}" class="nav-cta">SehatSaarthi→</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <h1>Your <span class="hero-highlight">Mental Health</span> Matters</h1>
+                    <p class="hero-subtitle">Professional support and compassionate care for your mental wellness journey. You don't have to struggle in silence.</p>
+                    <div class="hero-buttons">
+                        <a href="#quiz" class="btn-primary">Start Your Journey</a>
+                        <a href="#services" class="btn-secondary">Learn More</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="visual-container">
+                        <div class="main-circle">
+                            <div class="inner-content">
+                                {% comment %} <image src="{% static 'mental_health.png' %}"> {% endcomment %}
+                                <h3>Hope</h3>
+                                <p>when your mind tells you there isn't</p> 
+                            </div>
+                        </div>
+                        <div class="floating-card card-1">
+                            <h4>24/7 Support</h4>
+                            <p>Always here when you need us</p>
+                        </div>
+                        <div class="floating-card card-2">
+                            <h4>Licensed Professionals</h4>
+                            <p>Expert care you can trust</p>
+                        </div>
+                        <div class="floating-card card-3">
+                            <h4>Safe Space</h4>
+                            <p>Judgment-free environment</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Banner -->
+    <section class="stats-banner">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>10K+</h3>
+                    <p>Lives Transformed</p>
+                </div>
+                <div class="stat-item">
+                    <h3>24/7</h3>
+                    <p>Support Available</p>
+                </div>
+                <div class="stat-item">
+                    <h3>95%</h3>
+                    <p>Success Rate</p>
+                </div>
+                <div class="stat-item">
+                    <h3>100+</h3>
+                    <p>Expert Therapists</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="about" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Mental Health is Not a Destination, but a Process</h2>
+                <p class="section-subtitle">Our comprehensive approach ensures you receive the support, tools, and professional guidance needed for lasting wellness and recovery.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <h3>Expert Therapy</h3>
+                    <p>Connect with licensed mental health professionals who specialize in evidence-based treatments tailored to your unique needs and goals.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>Safe Community</h3>
+                    <p>Join supportive groups where you can share experiences, learn from others, and build meaningful connections in a judgment-free environment.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h3>Educational Resources</h3>
+                    <p>Access a comprehensive library of mental health resources, self-help tools, and educational content to empower your healing journey.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚨</div>
+                    <h3>Crisis Support</h3>
+                    <p>Immediate professional help available 24/7 for mental health emergencies. Because urgent care should never wait for business hours.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote Section -->
+    <section class="quote-section">
+        <div class="container">
+            <blockquote class="quote-large">"You are braver than you believe, stronger than you seem, and more loved than you'll ever know."</blockquote>
+            <cite class="quote-author-large">— A.A. Milne</cite>
+        </div>
+    </section>
+    <div class="quizzz" id="quiz">
+        <div class="header">
+            <h1>🧠 Mental Health Assessment</h1>
+            <p>Take this quick 10-question assessment to understand your current stress levels and get personalized recommendations for your mental wellness journey.</p>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText">Question 1 of 10</div>
+        </div>
+
+        <div class="quiz-content">
+            <form id="quizForm">
+                <!-- Question 1 -->
+                <div class="question-slide active" data-question="1">
+                    <h3 class="question-title">How often do you feel relaxed during the day?</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q1" value="10">
+                            <span class="option-text">😎 Always relaxed and at peace</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q1" value="20">
+                            <span class="option-text">😬 Sometimes feel tense</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q1" value="30">
+                            <span class="option-text">😓 Frequently stressed</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q1" value="40">
+                            <span class="option-text">😰 Almost always anxious</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="question-slide" data-question="2">
+                    <h3 class="question-title">How would you describe your sleep quality?</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q2" value="10">
+                            <span class="option-text">😴 Peaceful and deep sleep</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q2" value="20">
+                            <span class="option-text">🌙 Light disturbances occasionally</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q2" value="30">
+                            <span class="option-text">🥱 Difficulty falling asleep</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q2" value="40">
+                            <span class="option-text">😵 Hardly any proper sleep</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="question-slide" data-question="3">
+                    <h3 class="question-title">How often do you worry about small issues?</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q3" value="10">
+                            <span class="option-text">🙂 Rarely worry about minor things</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q3" value="20">
+                            <span class="option-text">🤔 Sometimes concerned</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q3" value="30">
+                            <span class="option-text">😟 Frequently worried</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q3" value="40">
+                            <span class="option-text">😫 Almost always anxious</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="question-slide" data-question="4">
+                    <h3 class="question-title">How do you handle work or study pressure?</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q4" value="10">
+                            <span class="option-text">💪 Easily manageable</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q4" value="20">
+                            <span class="option-text">😬 Sometimes stressful</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q4" value="30">
+                            <span class="option-text">😓 Quite stressful</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q4" value="40">
+                            <span class="option-text">😰 Extremely overwhelming</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 5 -->
+                <div class="question-slide" data-question="5">
+                    <h3 class="question-title">How often do you feel low on energy?</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q5" value="10">
+                            <span class="option-text">⚡ Almost never feel drained</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q5" value="20">
+                            <span class="option-text">🔋 Sometimes tired</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q5" value="30">
+                            <span class="option-text">😴 Often feel drained</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q5" value="40">
+                            <span class="option-text">😵 Always exhausted</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 6 -->
+                <div class="question-slide" data-question="6">
+                    <h3 class="question-title">How do you react to unexpected problems?</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q6" value="10">
+                            <span class="option-text">😎 Stay calm and focused</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q6" value="20">
+                            <span class="option-text">😬 Get a little nervous</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q6" value="30">
+                            <span class="option-text">😟 Feel very stressed</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q6" value="40">
+                            <span class="option-text">😱 Panic completely</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 7 -->
+                <div class="question-slide" data-question="7">
+                    <h3 class="question-title">How often do you feel positive about yourself?</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q7" value="10">
+                            <span class="option-text">🌟 Almost always confident</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q7" value="20">
+                            <span class="option-text">🙂 Sometimes positive</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q7" value="30">
+                            <span class="option-text">😔 Rarely feel good about myself</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q7" value="40">
+                            <span class="option-text">😞 Almost never positive</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 8 -->
+                <div class="question-slide" data-question="8">
+                    <h3 class="question-title">How often do you experience headaches or body tension?</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q8" value="10">
+                            <span class="option-text">😌 Rarely experience physical symptoms</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q8" value="20">
+                            <span class="option-text">🤕 Sometimes get headaches</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q8" value="30">
+                            <span class="option-text">😖 Frequently tense or in pain</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q8" value="40">
+                            <span class="option-text">😩 Almost daily physical symptoms</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 9 -->
+                <div class="question-slide" data-question="9">
+                    <h3 class="question-title">How often do you engage in hobbies or relaxation activities?</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q9" value="10">
+                            <span class="option-text">🎨 Regularly enjoy hobbies</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q9" value="20">
+                            <span class="option-text">🎶 Sometimes find time to relax</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q9" value="30">
+                            <span class="option-text">📉 Rarely have time for myself</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q9" value="40">
+                            <span class="option-text">😔 Never have time for relaxation</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 10 -->
+                <div class="question-slide" data-question="10">
+                    <h3 class="question-title">How supported do you feel by friends and family?</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q10" value="10">
+                            <span class="option-text">❤️ Always feel supported and loved</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q10" value="20">
+                            <span class="option-text">🤝 Sometimes feel supported</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q10" value="30">
+                            <span class="option-text">😞 Rarely feel understood</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q10" value="40">
+                            <span class="option-text">💔 Feel isolated and alone</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="navigation">
+                    <button type="button" class="btn btn-secondary" id="prevBtn" style="display: none;">Previous</button>
+                    <button type="button" class="btn btn-primary" id="nextBtn">Next</button>
+                    <button type="submit" class="btn btn-primary" id="submitBtn" style="display: none;">Get Results</button>
+                </div>
+            </form>
+
+            <!-- Results Section -->
+            <div id="result" class="result">
+                <div id="resultContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static "quiz.js" %}"></script>
+    <!-- ================== Yoga & Meditation Section ================== -->
+<section id="yoga-meditation" class="yoga-meditation-section">
+  <div class="container">
+    <h2>🧘 Yoga & Meditation</h2>
+    <p>Follow these guided steps for relaxation and inner peace.</p>
+
+    <!-- ✅ YOGA SLIDES -->
+    <div class="practice-container">
+      <h3>🌿 Yoga Practices</h3>
+      <div class="practice-slides" id="yogaSlides">
+        <div class="practice-slide active">
+          <h4>1. Mountain Pose (Tadasana)</h4>
+          <p>Stand tall, keep your spine straight, and breathe deeply.</p>
+          <img src="{% static "yoga1.png" %}" alt="Mountain Pose">
+        </div>
+        <div class="practice-slide">
+          <h4>2. Tree Pose (Vrikshasana)</h4>
+          <p>Balance on one leg and place the other foot on your thigh.</p>
+          <img src="{% static "yoga2.png" %}" alt="Tree Pose">
+        </div>
+        <div class="practice-slide">
+          <h4>3. Child’s Pose (Balasana)</h4>
+          <p>Kneel, bend forward, and rest your head on the floor.</p>
+          <img src="{% static "yoga3.png" %}" alt="Child’s Pose">
+        </div>
+      </div>
+      <div class="practice-nav">
+        <button type="button" onclick="prevPractice('yoga')">⬅ Previous</button>
+        <button type="button" onclick="nextPractice('yoga')">Next ➡</button>
+      </div>
+    </div>
+
+    <!-- ✅ MEDITATION SLIDES -->
+    <div class="practice-container">
+      <h3>🕉️ Meditation Practices</h3>
+      <div class="practice-slides" id="meditationSlides">
+        <div class="practice-slide active">
+          <h4>1. Breathing Meditation</h4>
+          <p>Sit comfortably, close your eyes, and focus on your breath.</p>
+          <img src="{% static "meditation1.png" %}" alt="Breathing Meditation">
+        </div>
+        <div class="practice-slide">
+          <h4>2. Body Scan</h4>
+          <p>Bring awareness from head to toe, relaxing each part of your body.</p>
+          <img src="{% static "meditation2.png" %}" alt="Body Scan Meditation">
+        </div>
+        <div class="practice-slide">
+          <h4>3. Mantra Meditation</h4>
+          <p>Repeat a calming word or phrase to center your mind.</p>
+          <img src="{% static "meditation3.png" %}" alt="Mantra Meditation">
+        </div>
+      </div>
+      <div class="practice-nav">
+        <button type="button" onclick="prevPractice('meditation')">⬅ Previous</button>
+        <button type="button" onclick="nextPractice('meditation')">Next ➡</button>
+      </div>
+    </div>
+
+    <!-- ✅ Nearest Centers -->
+    <div class="center-blocks">
+      <div class="center-card">
+        <h3>🏡 Find the Nearest Yoga Center</h3>
+        <p>Discover authentic yoga experiences near you.</p>
+        <button class="btn-center">Find Yoga Center</button>
+      </div>
+      <div class="center-card">
+        <h3>🧘 Find the Nearest Meditation Center</h3>
+        <p>Experience guided meditation sessions with professionals.</p>
+        <button class="btn-center">Find Meditation Center</button>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ✅ Yoga & Meditation Script -->
+<script>
+  let yogaIndex = 0;
+  let meditationIndex = 0;
+
+  function showPractice(type, index) {
+    const slides = document.querySelectorAll(`#${type}Slides .practice-slide`);
+    slides.forEach((slide, i) => {
+      slide.classList.remove("active");
+      if (i === index) slide.classList.add("active");
+    });
+  }
+
+  function nextPractice(type) {
+    if (type === "yoga") {
+      const slides = document.querySelectorAll("#yogaSlides .practice-slide");
+      yogaIndex = (yogaIndex + 1) % slides.length;
+      showPractice("yoga", yogaIndex);
+    } else {
+      const slides = document.querySelectorAll("#meditationSlides .practice-slide");
+      meditationIndex = (meditationIndex + 1) % slides.length;
+      showPractice("meditation", meditationIndex);
+    }
+  }
+
+  function prevPractice(type) {
+    if (type === "yoga") {
+      const slides = document.querySelectorAll("#yogaSlides .practice-slide");
+      yogaIndex = (yogaIndex - 1 + slides.length) % slides.length;
+      showPractice("yoga", yogaIndex);
+    } else {
+      const slides = document.querySelectorAll("#meditationSlides .practice-slide");
+      meditationIndex = (meditationIndex - 1 + slides.length) % slides.length;
+      showPractice("meditation", meditationIndex);
+    }
+  }
+</script>
+
+    <!-- CTA Section -->
+    <section id="services" class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Prioritize Your Mental Health?</h2>
+                <p>Take the first step towards better mental wellness. Our team of professionals is here to support you every step of the way.</p>
+                <div class="cta-buttons">
+                    <a href="#" class="btn-white">Schedule Consultation</a>
+                    <a href="#" class="btn-outline">Browse Resources</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>MindBloom</h3>
+                    <p>Professional mental health support with compassionate care. Your journey to wellness starts here, and you're never alone.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p>Emergency Hotline: 111<br>
+                    Crisis Text Line: Text HOME to 12345<br>
+                    Online Chat Support Available 24/7</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Professional Services</h3>
+                    <p>Licensed Therapists<br>
+                    Group Therapy Sessions<br>
+                    Crisis Intervention<br>
+                    Wellness Programs</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 MindBloom Mental Health Platform. Your mental health matters.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static "mental_health.js" %}"></script>
+</body>
+</html>

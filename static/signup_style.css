@@ -1,0 +1,163 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: rgb(251, 238, 222);
+}
+
+.container {
+  text-align: center;
+}
+
+.signup-box {
+  background: #fff;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+  width: 380px;
+  margin: auto;
+}
+
+.signup-box h2 {
+  font-size: 28px;
+  margin-bottom: 5px;
+}
+
+.signup-box p {
+  font-size: 16px;
+  color: #606770;
+  margin-bottom: 20px;
+}
+
+.signup-box input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #dddfe2;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+.name-inputs {
+  display: flex;
+  gap: 10px;
+}
+
+.name-inputs input {
+  flex: 1;
+}
+
+.signup-box button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 6px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  background-color: #42b72a;
+  color: #fff;
+}
+
+.signup-box button:hover {
+  background-color: #36a420;
+}
+
+.signup-box a {
+  display: block;
+  margin-top: 15px;
+  font-size: 14px;
+  color: #1877f2;
+  text-decoration: none;
+}
+
+.signup-box a:hover {
+  text-decoration: underline;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 20px 0;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  border-bottom: 1px solid #dadde1;
+}
+
+.divider:not(:empty)::before {
+  margin-right: .75em;
+}
+
+.divider:not(:empty)::after {
+  margin-left: .75em;
+}
+
+.divider span {
+  font-size: 14px;
+  color: #606770;
+  font-weight: bold;
+}
+
+.messages {
+  margin-bottom: 20px;
+}
+
+.alert {
+  padding: 12px 15px;
+  margin: 10px 0;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.alert-error {
+  background-color: #fee;
+  color: #c53030;
+  border: 1px solid #feb2b2;
+  border-left: 4px solid #e53e3e;
+}
+
+.alert-success {
+  background-color: #f0fff4;
+  color: #2d7d32;
+  border: 1px solid #c6f6d5;
+  border-left: 4px solid #38a169;
+}
+
+.alert-info {
+  background-color: #ebf8ff;
+  color: #2c5282;
+  border: 1px solid #bee3f8;
+  border-left: 4px solid #3182ce;
+}
+
+/* Animation for messages */
+.alert {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
